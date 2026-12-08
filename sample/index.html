@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Html Quick Preview — Sample</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <img src="logo.svg" alt="">
+      <div>
+        <h1>Html Quick Preview</h1>
+        <p>Sample site — click the cards to try each kind of link.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Pages in the preview</h2>
+    <ul class="cards">
+      <li><a class="card" href="sub/page.html">
+        <span class="title">Sub page</span>
+        <span class="desc">Relative path <code>sub/page.html</code></span>
+        <span class="tag">Preview</span>
+      </a></li>
+      <li><a class="card" href="sub/page.html" target="_blank">
+        <span class="title">Sub page, new tab</span>
+        <span class="desc"><code>target="_blank"</code> opens another preview tab</span>
+        <span class="tag">Preview</span>
+      </a></li>
+      <li><a class="card" href="sub/">
+        <span class="title">Directory</span>
+        <span class="desc"><code>sub/</code> opens its <code>index.html</code></span>
+        <span class="tag">Preview</span>
+      </a></li>
+      <li><a class="card" href="#section">
+        <span class="title">Jump on this page</span>
+        <span class="desc">Fragment link <code>#section</code></span>
+        <span class="tag">Preview</span>
+      </a></li>
+    </ul>
+
+    <h2>Files in the editor</h2>
+    <ul class="cards">
+      <li><a class="card" href="README.md">
+        <span class="title">README.md</span>
+        <span class="desc">Markdown opens as a text file</span>
+        <span class="tag editor">Editor</span>
+      </a></li>
+      <li><a class="card" href="src/app.ts#L3-L5">
+        <span class="title">src/app.ts, lines 3–5</span>
+        <span class="desc"><code>#L3-L5</code> selects the lines</span>
+        <span class="tag editor">Editor</span>
+      </a></li>
+      <li><a class="card" href="logo.svg">
+        <span class="title">logo.svg</span>
+        <span class="desc">Images open in the editor too</span>
+        <span class="tag editor">Editor</span>
+      </a></li>
+      <li><a class="card" href="nope.txt">
+        <span class="title">Missing file</span>
+        <span class="desc"><code>nope.txt</code> does not exist</span>
+        <span class="tag warn">Warning</span>
+      </a></li>
+    </ul>
+
+    <h2>Outside links</h2>
+    <ul class="cards">
+      <li><a class="card" href="https://example.com/">
+        <span class="title">example.com</span>
+        <span class="desc">External URLs leave the editor</span>
+        <span class="tag browser">Default browser</span>
+      </a></li>
+    </ul>
+
+    <div class="spacer">Scroll down to <code>#section</code> ↓</div>
+
+    <h2 id="section">#section</h2>
+    <div class="panel target">
+      <p>You reached <code>#section</code>.</p>
+      <p>Scroll here and save any file in this folder: the preview reloads and keeps the scroll position.</p>
+    </div>
+  </main>
+
+  <footer>Html Quick Preview sample</footer>
+</body>
+</html>

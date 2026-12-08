@@ -1,0 +1,150 @@
+{
+  "name": "html-quick-preview",
+  "displayName": "Html Quick Preview",
+  "description": "Preview HTML in an editor tab and follow its links to other HTML pages and any file in your workspace.",
+  "version": "1.0.0",
+  "publisher": "skwonandy",
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skwonandy/html-quick-preview"
+  },
+  "bugs": {
+    "url": "https://github.com/skwonandy/html-quick-preview/issues"
+  },
+  "homepage": "https://github.com/skwonandy/html-quick-preview#readme",
+  "keywords": [
+    "html",
+    "preview",
+    "live preview",
+    "links",
+    "webview"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:htmlPreview"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Html Quick Preview",
+      "properties": {
+        "htmlQuickPreview.root": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "Folder that paths starting with `/` are resolved from, relative to the workspace folder (for example `site` or `lp/dist`) or absolute. Used only for HTML files inside it. Leave empty to use the workspace folder."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "htmlPreview.open",
+        "title": "Open HTML Preview",
+        "category": "HTML",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "htmlPreview.openToSide",
+        "title": "Open HTML Preview to the Side",
+        "category": "HTML",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "htmlPreview.showSource",
+        "title": "Show Source",
+        "category": "HTML",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "htmlPreview.reload",
+        "title": "Reload Preview",
+        "category": "HTML",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "htmlPreview.openToSide",
+          "when": "resourceLangId == html",
+          "group": "navigation"
+        },
+        {
+          "command": "htmlPreview.showSource",
+          "when": "activeWebviewPanelId == 'htmlPreview'",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "htmlPreview.open",
+          "when": "resourceExtname =~ /^\\.html?$/i",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "htmlPreview.open",
+          "when": "resourceLangId == html",
+          "group": "1_open"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "htmlPreview.open",
+          "when": "editorLangId == html"
+        },
+        {
+          "command": "htmlPreview.openToSide",
+          "when": "editorLangId == html"
+        },
+        {
+          "command": "htmlPreview.showSource",
+          "when": "activeWebviewPanelId == 'htmlPreview'"
+        },
+        {
+          "command": "htmlPreview.reload",
+          "when": "activeWebviewPanelId == 'htmlPreview'"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "htmlPreview.open",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorLangId == html && !notebookEditorFocused"
+      },
+      {
+        "command": "htmlPreview.openToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == html && !notebookEditorFocused"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test out/test/",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
